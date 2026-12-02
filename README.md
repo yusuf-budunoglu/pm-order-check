@@ -83,9 +83,9 @@ By default the summary text comes from a deterministic template, so everything r
 
 Assumptions, all adjustable in `pmcheck/report.py`: a PM checks each of their orders by hand for these issues at 1 min per order, once per week; with the tool they only read the flagged items at 0.5 min each. For the 300-order, 10-PM sample that is about 30 min manual against about 6 min automated, so roughly 24 min per PM per week. This only counts finding the problems; fixing them takes the same time either way. These timings are my assumptions, not measured. A real number needs a few PMs to time their current routine.
 
-## How it maps to the role
+## What it covers
 
-| Task in the job ad | Where it shows up here |
+| PM task | Where it shows up here |
 |---|---|
 | Find inefficiencies in PM processes | The rule counts show where data quality breaks (here: duplicates, currency, stale updates) and which PMs and countries get the most follow-up |
 | Build automations / AI helpers | The rule engine, the email drafts and the optional LLM summary |
