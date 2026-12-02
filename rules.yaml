@@ -1,0 +1,70 @@
+# Rules for pmcheck. Each rule: id, description, severity (high/medium/low), field, check
+# (the function in pmcheck/rules.py that implements it), optional params, and a message
+# template (filled from the order row). Add a rule here and, if needed, one function there.
+# The currency map and the 30-day staleness limit are ASSUMPTIONS, change to match real policy.
+rules:
+  - id: R01
+    description: Customer PO number is missing
+    severity: high
+    field: po_number
+    check: missing
+    message: "{wbs_element} ({customer}): no customer PO number. Please add it, or confirm why none exists."
+
+  - id: R02
+    description: End date is before start date
+    severity: high
+    field: end_date
+    check: end_before_start
+    message: "{wbs_element}: end date {end_date:%Y-%m-%d} is before start date {start_date:%Y-%m-%d}."
+
+  - id: R03
+    description: Billed percentage is higher than complete percentage
+    severity: high
+    field: pct_billed
+    check: billed_exceeds_complete
+    message: "{wbs_element}: {pct_billed:.0f}% billed but only {pct_complete:.0f}% complete. Check billing plan or progress."
+
+  - id: R04
+    description: Open order not updated for more than 30 days
+    severity: medium
+    field: last_update
+    check: stale_update
+    params: {days: 30}
+    message: "{wbs_element}: last updated {last_update:%Y-%m-%d} ({age_days} days ago). Please review and update."
+
+  - id: R05
+    description: Order currency does not match the usual currency of the country
+    severity: medium
+    field: currency
+    check: currency_mismatch
+    params:
+      expected: {PL: PLN, LT: EUR, LV: EUR, EE: EUR, FI: EUR, SE: SEK, "NO": NOK, DK: DKK}
+    message: "{wbs_element}: currency {currency} for country {country} (usual: {expected_currency}). Confirm or correct."
+
+  - id: R06
+    description: Next milestone date is in the past but the order is still open
+    severity: high
+    field: next_milestone
+    check: milestone_overdue
+    message: "{wbs_element}: milestone {next_milestone:%Y-%m-%d} has passed but status is {status}. Update the milestone or status."
+
+  - id: R07
+    description: WBS element appears more than once
+    severity: high
+    field: wbs_element
+    check: duplicate_key
+    message: "{wbs_element} is used by more than one order line. Check which one is correct."
+
+  - id: R08
+    description: Incoterms are missing
+    severity: low
+    field: incoterms
+    check: missing
+    message: "{wbs_element}: incoterms missing."
+
+  - id: R09
+    description: Delivery address is missing
+    severity: low
+    field: delivery_address
+    check: missing
+    message: "{wbs_element}: delivery address missing."
